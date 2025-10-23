@@ -1,0 +1,44 @@
+#include <stdio.h>
+#include <time.h>
+#include <stdlib.h>
+#ifdef _WIN32
+#include <windows.h> // For Sleep() on Windows
+#else
+#include <unistd.h>  // For sleep() on Linux/Unix
+#endif
+
+int main() {
+    int hour, minute, second;
+    time_t now;
+    struct tm *current_time;
+
+    while (1) {
+        // Get the current system time
+        time(&now);
+        current_time = localtime(&now);
+
+        hour = current_time->tm_hour;
+        minute = current_time->tm_min;
+        second = current_time->tm_sec;
+
+        // Clear the screen
+        #ifdef _WIN32
+        system("cls");
+        #else
+        system("clear");
+        #endif
+
+        // Display the time in HH:MM:SS format
+        printf("\n\n\t\t\tDigital Clock\n");
+        printf("\t\t\t%02d:%02d:%02d\n", hour, minute, second);
+
+        // Wait for 1 second before updating
+        #ifdef _WIN32
+        Sleep(1000);
+        #else
+        sleep(1);
+        #endif
+    }
+
+    return 0;
+}
